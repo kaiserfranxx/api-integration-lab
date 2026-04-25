@@ -1,70 +1,58 @@
-# Getting Started with Create React App
+# API Integration with React UI – README
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Project Overview
 
-## Available Scripts
+This lab activity is a demonstration on how to integrate an external API into a React application. The application fetches user data from an online API and displays it dynamically through the UI.
 
-In the project directory, you can run:
+The main goal of this lab activity is to attain better understanding on how React handles asynchronous operations, manages state, and renders data taken from external sources.
 
-### `npm start`
+## Features Implemented
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Fetching data from an external API using the fetch() method
+- Managing component state using useState
+- Handling side effects using useEffect
+- Displaying dynamic data using reusable components
+- Basic error handling and loading state implementation
+- Simple CSS styling for better presentation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies Used
 
-### `npm test`
+- React (Functional Components)
+- JavaScript (ES6)
+- HTML/CSS
+- Fetch API
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## API Used
 
-### `npm run build`
+The application uses the following mock API:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+https://jsonplaceholder.typicode.com/users
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+This API provides sample user data including names and email addresses.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project Structure
 
-### `npm run eject`
+src/
+│── App.js → Main component (handles API fetching)
+│── User.js → Reusable component for displaying user data
+│── App.css → Styling for the application
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## How It Works
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. When the application loads, the useEffect hook triggers a data fetch request to the API.
+2. While the data is being fetched, a loading message is displayed.
+3. Once the data is successfully retrieved, it is stored in the users state.
+4. The application maps through the users array and displays each user using the User component.
+5. If an error occurs during fetching, an error message is shown instead.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Challenges Encountered
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+The overall main challenge encountered while doing this lab activity was handling asynchronous data fetching properly. Initially, there were issues with rendering data before it was fully loaded, which caused errors in the UI.
 
-## Learn More
+## Solutions
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+To solve these issues:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Implemented a loading state to ensure the UI waits for data before rendering
+- Used try-catch blocks to handle potential errors during API calls
+- Used a key prop when rendering lists to avoid React warnings
