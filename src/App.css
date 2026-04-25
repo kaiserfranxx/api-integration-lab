@@ -1,0 +1,18 @@
+.App {
+  text-align: center;
+  padding: 20px;
+  background-color: #294366;
+}
+
+.App h1 {
+  color: #ffffff;
+}
+
+.User {
+  margin: 10px auto;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  max-width: 400px;
+  background-color: #ffffff;
+}
